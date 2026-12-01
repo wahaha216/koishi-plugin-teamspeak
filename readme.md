@@ -5,7 +5,14 @@
 Teamspeak 传达室老大爷，帮你盯着动静，支持TS6
 
 <details>
-<summary>0.1.2</summary>
+<summary>0.1.4</summary>
+
+不限次重连
+
+</details>
+
+<details>
+<summary>0.1.3</summary>
 
 调整离开消息显示
 
