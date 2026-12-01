@@ -21,7 +21,7 @@ _config:
     password: Password
   - $desc: Reconnect Config
     autoReconnect: Auto Reconnect
-    retryCount: Retry Count
+    retryCount: Retry count (0 for unlimited)
   - $desc: Push Notification Settings
     push:
       $desc: Push Platforms And Channels

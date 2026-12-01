@@ -21,7 +21,7 @@ _config:
     password: 密码
   - $desc: 重连配置
     autoReconnect: 自动重连
-    retryCount: 重试次数
+    retryCount: 重试次数，0为不限制
   - $desc: 推送设置
     push:
       $desc: 推送的平台与频道

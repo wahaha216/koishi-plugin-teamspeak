@@ -33,7 +33,7 @@ export const Config: Schema<Config> = Schema.intersect([
   }),
   Schema.object({
     autoReconnect: Schema.boolean().default(true),
-    retryCount: Schema.number().min(1).default(5),
+    retryCount: Schema.number().min(0).default(5),
   }),
   Schema.object({
     push: Schema.array(
