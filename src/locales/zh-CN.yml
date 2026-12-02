@@ -22,6 +22,7 @@ _config:
   - $desc: 重连配置
     autoReconnect: 自动重连
     retryCount: 重试次数，0为不限制
+    retryInterval: 重试间隔，单位为毫秒
   - $desc: 推送设置
     push:
       $desc: 推送的平台与频道

@@ -11,6 +11,7 @@ export interface Config {
   password: string;
   autoReconnect: boolean;
   retryCount: number;
+  retryInterval: number;
   push: {
     platform: string;
     channelId: string;
@@ -34,6 +35,7 @@ export const Config: Schema<Config> = Schema.intersect([
   Schema.object({
     autoReconnect: Schema.boolean().default(true),
     retryCount: Schema.number().min(0).default(5),
+    retryInterval: Schema.number().min(60000).default(60000),
   }),
   Schema.object({
     push: Schema.array(
@@ -69,7 +71,7 @@ export function apply(ctx: Context, config: Config) {
   let query: Query | null = null;
   let retryAttempts = 0;
   let timer: NodeJS.Timeout | null = null;
-  const delays = [5000, 10000, 20000, 30000];
+  const delays = [1000, 5000, 10000, 20000, 40000];
 
   const destroy = () => {
     if (query) {
@@ -124,7 +126,7 @@ export function apply(ctx: Context, config: Config) {
     });
     query.on("Close", async () => {
       if (config.autoReconnect) {
-        const reconnectTime = delays[retryAttempts] || 60000;
+        const reconnectTime = delays[retryAttempts] || config.retryInterval;
         const reconnectMsg =
           config.retryCount === 0
             ? `第${retryAttempts + 1}次尝试`

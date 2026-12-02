@@ -5,6 +5,13 @@
 Teamspeak 传达室老大爷，帮你盯着动静，支持TS6
 
 <details>
+<summary>0.1.5</summary>
+
+支持自定义重试间隔
+
+</details>
+
+<details>
 <summary>0.1.4</summary>
 
 不限次重连
